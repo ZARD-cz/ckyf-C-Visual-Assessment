@@ -1,0 +1,9 @@
+{
+ "stage": "stage5",
+ "savedAt": "2026-12-22T07:07:01",
+ "note": "",
+ "state": "fail",
+ "files": [
+  "main.cpp"
+ ]
+}
