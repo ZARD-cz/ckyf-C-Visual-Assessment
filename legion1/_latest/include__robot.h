@@ -6,7 +6,30 @@
 
 namespace abyss {
 
-// 在这里声明你的三个我方单位类
+class Hero : public Unit{
+    public:
+    Hero(std::string id, std::string name, int hp, int atk,int armor);
+    ~Hero();
+    bool IsHero() const override;
+    int Power() const override;
+    void OnTurn(BattleContext& ctx) override;
+    protected:
+    int armor_;
+};
+class Warrior: public Hero{
+    public:
+    Warrior();
+    int TakeDamage(int damage) override;
+};
+class Shield: public Hero{
+    public:
+    Shield();
+    int TakeDamage(int damage) override;
+};
+class Cleric: public Hero{
+    public:
+    Cleric();
+};     
 
 }  // namespace abyss
 
