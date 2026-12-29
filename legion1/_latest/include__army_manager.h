@@ -10,8 +10,17 @@
 
 namespace abyss {
 
+    class ArmyManager {
+    public:
+        ArmyManager();
+        ~ArmyManager();
+        void AddHero(std::shared_ptr<Unit> hero);
+        void AddEnemy(std::shared_ptr<Unit> enemy);
+    private:
+    std::vector<std::shared_ptr<Unit>> Heroes;
+    std::vector<std::shared_ptr<Unit>> Enemies;
 // 在这里声明你的管理类
 
-}  // namespace abyss
-
+    }; // namespace abyss
+}
 #endif  // ARMY_MANAGER_H_
