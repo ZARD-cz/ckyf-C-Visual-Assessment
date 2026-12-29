@@ -13,22 +13,23 @@ class Hero : public Unit{
     bool IsHero() const override;
     int Power() const override;
     void OnTurn(BattleContext& ctx) override;
+    int TakeDamage(int damage) override;
     protected:
     int armor_;
+    const int maxhp_;
 };
 class Warrior: public Hero{
     public:
     Warrior();
-    int TakeDamage(int damage) override;
 };
 class Shield: public Hero{
     public:
     Shield();
-    int TakeDamage(int damage) override;
 };
 class Cleric: public Hero{
     public:
     Cleric();
+    void OnTurn(BattleContext& ctx) override;
 };     
 
 }  // namespace abyss
