@@ -5,6 +5,9 @@
 #include "army_manager.h"
 
 namespace abyss {
+void Stage1();
+void Stage2();
+void Stage3();
 
 // 在这里声明构造三关的函数
 
