@@ -10,12 +10,12 @@
 #include "enemy.h"
 #include "battle.h"
 namespace abyss {
-     class Battle: public BattleContext {
+    class Battle: public BattleContext {
     public:
     explicit Battle(ArmyManager& army):army_(army){}
     ~Battle()override{};
     void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk)override{
-        (void) id; (void) name; (void)hp;(void) atk;
+        army_.AddEnemy(std::make_shared<Enemy>(id,name,hp,atk));
     };
     void SpawnEnemyUnit(std::shared_ptr<class Unit> unit)override{
         army_.AddEnemy(std::move(unit));
@@ -27,7 +27,7 @@ namespace abyss {
         (void)unit_id;(void)turns;
     };
     protected:
-    ArmyManager army_;
+    ArmyManager& army_;
     };
     void SetupStage(int index,ArmyManager& army){
         army.AddHero(std::make_shared<Warrior>());
@@ -69,6 +69,21 @@ namespace abyss {
     };
 
 
-void Stage2(){};
+void Stage2(){
+    ArmyManager army;
+    SetupStage(2,army);
+    Battle battle(army);
+    while(!army.AliveOf(true).empty()  && !army.AliveOf(false).empty())
+        {
+        auto heroes=army.AliveOf(true);
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            (*p)->OnTurn(battle);
+        }
+        auto enemy=army.AliveOf(false);
+        for(auto p=enemy.begin();p!=enemy.end();p++){
+            (*p)->OnTurn(battle);
+        }
+        }
+};
 void Stage3(){};
 }  // namespace abyss

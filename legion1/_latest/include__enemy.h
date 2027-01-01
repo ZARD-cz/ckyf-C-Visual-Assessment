@@ -32,6 +32,9 @@ class Mage:public Enemy{
     public:
     Mage();
     ~Mage();
+    void OnTurn(BattleContext& ctx)override;
+    protected:
+    int index=0;
 };
 class Sg:public Enemy{
     public:

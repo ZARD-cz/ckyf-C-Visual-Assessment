@@ -41,6 +41,18 @@ namespace abyss {
 
     Mage::Mage():Enemy("mage","深渊法师",130,15){}
     Mage::~Mage(){}
+    void Mage::OnTurn(BattleContext& ctx){
+        auto allies = ctx.AliveOf(false);
+        auto yaosile = std::max_element(allies.begin(), allies.end(),
+            [](const Unit* a, const Unit* b){ return (a->MaxHp()-a->Hp()) < (b->MaxHp()-b->Hp()); });
+        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp()) {
+            (*yaosile)->Heal(14);
+        }
+        if((index+1)%3==0&&allies.size()<5){
+            ctx.SpawnEnemy("","召唤骷髅",35,11);
+        }
+        index++;
+    }
 
     Sg::Sg(std::string id):Enemy(id,"骨甲卫士",75,18){}
     Sg::~Sg(){}
