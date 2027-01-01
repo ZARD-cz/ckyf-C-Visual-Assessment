@@ -42,14 +42,32 @@ namespace abyss {
     Mage::Mage():Enemy("mage","深渊法师",130,15){}
     Mage::~Mage(){}
     void Mage::OnTurn(BattleContext& ctx){
+        auto heroes= ctx.AliveOf(true);
+        if (heroes.empty()) return;
+        Unit* target=nullptr;
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            if((*p)->Id()=="shield") target= *p; 
+        }
+        if(target!=nullptr){
+        int dmg = target->TakeDamage(Power());
+        Attack(Id(), target->Id(), dmg);
+            if (!target->Alive()) {
+                Die(target->Id());}}
+        if(target==nullptr){
+            int dmg = heroes[0]->TakeDamage(Power());
+            Attack(Id(), heroes[0]->Id(), dmg);
+            if (!heroes[0]->Alive()) {
+                Die(heroes[0]->Id());
+            }
+        }
         auto allies = ctx.AliveOf(false);
         auto yaosile = std::max_element(allies.begin(), allies.end(),
             [](const Unit* a, const Unit* b){ return (a->MaxHp()-a->Hp()) < (b->MaxHp()-b->Hp()); });
-        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp()) {
+        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp() &&(*yaosile)->Id()!="mage") {
             (*yaosile)->Heal(14);
         }
         if((index+1)%3==0&&allies.size()<5){
-            ctx.SpawnEnemy("","召唤骷髅",35,11);
+            ctx.SpawnEnemy("skel"+std::to_string((index+1)/3),"召唤骷髅",35,11);
         }
         index++;
     }

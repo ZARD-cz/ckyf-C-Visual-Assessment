@@ -29,8 +29,8 @@ namespace abyss {
     void ArmyManager::AddEnemy(std::shared_ptr<Unit> enemy) {
         enemy->Announce();
         Enemies.push_back(std::move(enemy));
-        
     }
+
     
     
 // 在这里实现管理类

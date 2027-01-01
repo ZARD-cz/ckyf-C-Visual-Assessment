@@ -5,7 +5,6 @@
 #include <memory>
 #include <string>
 #include <vector>
-
 #include "unit.h"
 
 namespace abyss {
@@ -19,8 +18,6 @@ namespace abyss {
     private:
     std::vector<std::shared_ptr<Unit>> Heroes;
     std::vector<std::shared_ptr<Unit>> Enemies;
-// 在这里声明你的管理类
-
     }; // namespace abyss
 }
 #endif  // ARMY_MANAGER_H_
