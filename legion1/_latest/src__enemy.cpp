@@ -1,4 +1,5 @@
 #include "enemy.h"
+#include "report.h"
 
 namespace abyss {
 
@@ -7,13 +8,30 @@ namespace abyss {
     Enemy::~Enemy() {}
     bool Enemy::IsHero() const{return false;}
     int Enemy::Power()const{return atk_;}
-    void Enemy::OnTurn(BattleContext& ctx) {}
     int Enemy::TakeDamage(int damage) {
         const int actual = std::min(damage, hp_);
         hp_ -= actual;
-        return actual;
+        return actual;}
+    void Enemy::OnTurn(BattleContext& ctx){
+        auto heroes= ctx.AliveOf(true);
+        if (heroes.empty()) return;
+        Unit* target=nullptr;
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            if((*p)->Id()=="shield") target= *p; 
+        }
+        if(target!=nullptr){
+        int dmg = target->TakeDamage(Power());
+        Attack(Id(), target->Id(), dmg);
+            if (!target->Alive()) {
+                Die(target->Id());}}
+        if(target==nullptr){
+            int dmg = heroes[0]->TakeDamage(Power());
+            Attack(Id(), heroes[0]->Id(), dmg);
+            if (!heroes[0]->Alive()) {
+                Die(heroes[0]->Id());
+            }
+        }
     }
-
 
     Gob::Gob(std::string id) : Enemy(id, "哥布林", 55, 16) {}
     Gob::~Gob() {}

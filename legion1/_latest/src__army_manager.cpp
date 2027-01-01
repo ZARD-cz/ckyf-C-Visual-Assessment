@@ -3,6 +3,22 @@
 
 namespace abyss {
 
+    std::vector<class Unit*> ArmyManager::AliveOf(bool hero_side)const{
+        std::vector<class Unit*> Result;
+        if(hero_side==true){
+        for(auto p=Heroes.begin();p!=Heroes.end();p++){
+            if((*p)->Alive()){
+                Result.push_back(p->get());
+            }
+        }}
+        else{
+        for(auto p=Enemies.begin();p!=Enemies.end();p++){
+            if((*p)->Alive()){
+                Result.push_back(p->get());
+            }
+        }}
+        return Result;
+    }
     ArmyManager::ArmyManager() {}
     ArmyManager::~ArmyManager() {}
     void ArmyManager::AddHero(std::shared_ptr<Unit> hero) {
