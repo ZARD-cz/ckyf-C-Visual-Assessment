@@ -13,15 +13,19 @@ namespace abyss {
      class Battle: public BattleContext {
     public:
     explicit Battle(ArmyManager& army):army_(army){}
-    ~Battle()override;
-    void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk)override;
+    ~Battle()override{};
+    void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk)override{
+        (void) id; (void) name; (void)hp;(void) atk;
+    };
     void SpawnEnemyUnit(std::shared_ptr<class Unit> unit)override{
         army_.AddEnemy(std::move(unit));
     };
     std::vector<class Unit*> AliveOf(bool hero_side)override{
         return army_.AliveOf(hero_side);
     };
-    void Petrify(const std::string& unit_id, int turns)override;
+    void Petrify(const std::string& unit_id, int turns)override{
+        (void)unit_id;(void)turns;
+    };
     protected:
     ArmyManager army_;
     };
@@ -67,12 +71,4 @@ namespace abyss {
 
 void Stage2(){};
 void Stage3(){};
-void RunAllStages(){
-    StageMark(1,"腐化前哨");
-    Stage1();
-    StageMark(2,"深渊召唤");
-    Stage2();
-    StageMark(3,"深渊巨龙");
-    Stage3();
-}
 }  // namespace abyss

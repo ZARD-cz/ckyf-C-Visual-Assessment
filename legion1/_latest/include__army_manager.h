@@ -9,16 +9,6 @@
 #include "unit.h"
 
 namespace abyss {
-    class Battle: public BattleContext{
-    public:
-        ~Battle();
-    void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk)override;
-    void SpawnEnemyUnit(std::shared_ptr<class Unit> unit)override;
-    std::vector<class Unit*> AliveOf(bool hero_side)override;
-    void Petrify(const std::string& unit_id, int turns)override;
-    };
-
-
     class ArmyManager {
     public:
         ArmyManager();
