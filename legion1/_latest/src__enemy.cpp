@@ -62,8 +62,8 @@ namespace abyss {
         }
         auto allies = ctx.AliveOf(false);
         auto yaosile = std::max_element(allies.begin(), allies.end(),
-            [](const Unit* a, const Unit* b){ return (a->MaxHp()-a->Hp()) < (b->MaxHp()-b->Hp()); });
-        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp() &&(*yaosile)->Id()!="mage") {
+            [](const Unit* a, const Unit* b){ return (a->Hp()) < (b->Hp());});
+        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp()&&(*yaosile)->Id()!="mage") {
             (*yaosile)->Heal(14);
         }
         if((index+1)%3==0&&allies.size()<5){
@@ -75,7 +75,8 @@ namespace abyss {
     Sg::Sg(std::string id):Enemy(id,"骨甲卫士",75,18){}
     Sg::~Sg(){}
     int Sg::TakeDamage(int damage){
-        const int actual = std::min(static_cast<int>(damage * (1.0 - resist_)), hp_);
+        int reduced = (damage *70 +50)/100 ;
+        const int actual = std::min(reduced, hp_);
         hp_ -= actual;
         return actual;
     }

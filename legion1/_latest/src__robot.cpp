@@ -20,14 +20,13 @@ namespace abyss {
         Unit* target=nullptr;
         for(auto p=enemies.begin();p!=enemies.end();p++){
             if((*p)->Id()=="mage") target= *p;
-            else if((*p)->MaxHp()==35) target= *p;
         }
         if(target!=nullptr){
         int dmg = target->TakeDamage(Power());
         Attack(Id(), target->Id(), dmg);
             if (!target->Alive()) {
                 Die(target->Id());}}
-        if(enemies.size()>0){
+        else if(enemies.size()>0){
         int dmg=enemies[0]->TakeDamage(atk_);
         Attack(Id(),enemies[0]->Id(),dmg);
         if(enemies[0]->Hp()<=0){
