@@ -5,6 +5,7 @@
 #include "army_manager.h"
 
 namespace abyss {
+void SetupStage(int index,ArmyManager& army);
 void Stage1();
 void Stage2();
 void Stage3();

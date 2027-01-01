@@ -9,17 +9,35 @@
 #include "unit.h"
 #include "enemy.h"
 namespace abyss {
-void Stage1(){
-    StageMark(1,""腐化前哨");
-   ArmyManager().AddHero(std::make_shared<Warrior>());
-   ArmyManager().AddHero(std::make_shared<Shield>());
-   ArmyManager().AddHero(std::make_shared<Cleric>());
-   ArmyManager().AddEnemy(std::make_shared<Gob>("gob1"));
-   ArmyManager().AddEnemy(std::make_shared<Gob>("gob2"));
-   ArmyManager().AddEnemy(std::make_shared<Archer>("a1"));
-   ArmyManager().AddEnemy(std::make_shared<Archer>("a2"));
-   
-};
+    void SetupStage(int index,ArmyManager& army){
+        army.AddHero(std::make_shared<Warrior>());
+        army.AddHero(std::make_shared<Shield>());
+        army.AddHero(std::make_shared<Cleric>());
+        switch (index){
+            case 1:
+                army.AddEnemy(std::make_shared<Gob>("gob1"));
+                army.AddEnemy(std::make_shared<Gob>("gob2"));
+                army.AddEnemy(std::make_shared<Archer>("a1"));
+                army.AddEnemy(std::make_shared<Archer>("a2"));
+                army.AddEnemy(std::make_shared<Archer>("a3"));
+                break;
+            case 2:
+            army.AddEnemy(std::make_shared<Mage>());
+            army.AddEnemy(std::make_shared<Sg>("sg1"));
+            army.AddEnemy(std::make_shared<Sg>("sg2"));
+            break;
+            case 3:
+            army.AddEnemy(std::make_shared<Dragon>());
+            default: break;
+                }
+            }
+    void Stage1(){
+        ArmyManager army;
+        SetupStage(1,army);
+    
+
+    
+    }
 
 
 
@@ -35,4 +53,3 @@ void Stage3(){};
 
 
 }  // namespace abyss
-
