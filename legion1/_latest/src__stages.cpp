@@ -24,8 +24,28 @@ namespace abyss {
         return army_.AliveOf(hero_side);
     };
     void Petrify(const std::string& unit_id, int turns)override{
-        (void)unit_id;(void)turns;
+        (void) turns;
+        auto heroes=army_.AliveOf(true);
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            if((*p)->Id()==unit_id){
+                auto hero=dynamic_cast<Hero*>(*p);
+                if(hero!=nullptr){
+                    hero->Pertrify();
+                }
+                break;
+            }
+        }   
     };
+    /*std::vector<class Unit*> PertrifyOf(){
+        auto heroes=army_.AliveOf(true);
+        std::vector<class Unit*> pertrified;
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            if((*p)->PertrifyOf()==1){
+                pertrified.push_back(*p);
+            }
+        }
+        return pertrified;
+    }*/
     protected:
     ArmyManager& army_;
     };
@@ -85,5 +105,20 @@ void Stage2(){
         }
         }
 };
-void Stage3(){};
+void Stage3(){
+    ArmyManager army;
+    SetupStage(3,army);
+    Battle battle(army);
+    while(!army.AliveOf(true).empty()  && !army.AliveOf(false).empty())
+        {
+        auto heroes=army.AliveOf(true);
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            (*p)->OnTurn(battle);
+        }
+        auto enemy=army.AliveOf(false);
+        for(auto p=enemy.begin();p!=enemy.end();p++){
+            (*p)->OnTurn(battle);
+        }
+        }
+};
 }  // namespace abyss

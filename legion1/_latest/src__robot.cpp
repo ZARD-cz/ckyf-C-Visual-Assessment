@@ -14,8 +14,18 @@ namespace abyss {
         hp_ -= actual;
         return actual;
     }
-     void Hero::OnTurn(BattleContext& ctx){
+    void Hero::Pertrify(){
+        statue_=1;
+    }
+    void Hero::OnTurn(BattleContext& ctx){
         (void)ctx;
+        if(statue_==1&&index<2){
+            index++;
+            return;
+        }else if(statue_==1&&index>=2){
+            statue_=0;
+            index=0;
+        }
         auto enemies = ctx.AliveOf(false);
         Unit* target=nullptr;
         for(auto p=enemies.begin();p!=enemies.end();p++){
@@ -43,6 +53,13 @@ namespace abyss {
     Cleric::Cleric():Hero("cleric","艾琳",130,4,0){} 
     void Cleric::OnTurn(BattleContext& ctx){
         (void)ctx;
+        if(statue_==1&&index<2){
+            index++;
+            return;
+        }else if(statue_==1&&index>=2){
+            statue_=0;
+            index=0;
+        }
         auto allies = ctx.AliveOf(true);
         auto yaosile = std::max_element(allies.begin(), allies.end(),
             [](const Unit* a, const Unit* b){ return (a->MaxHp()-a->Hp()) < (b->MaxHp()-b->Hp()); });

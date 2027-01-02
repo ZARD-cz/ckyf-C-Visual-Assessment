@@ -14,7 +14,10 @@ class Hero : public Unit{
     int Power() const override;
     void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;
+    void Pertrify();
     protected:
+    int index=0;
+    int statue_=0;
     int armor_;
     const int maxhp_;
 };

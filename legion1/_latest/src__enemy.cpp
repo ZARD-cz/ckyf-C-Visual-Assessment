@@ -62,8 +62,8 @@ namespace abyss {
         }
         auto allies = ctx.AliveOf(false);
         auto yaosile = std::max_element(allies.begin(), allies.end(),
-            [](const Unit* a, const Unit* b){ return (a->Hp()) < (b->Hp());});
-        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp()&&(*yaosile)->Id()!="mage") {
+            [](const Unit* a, const Unit* b){ return (a->MaxHp()-a->Hp()) < (b->MaxHp()-b->Hp()); });
+        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp() &&(*yaosile)->Id()!="mage") {
             (*yaosile)->Heal(14);
         }
         if((index+1)%3==0&&allies.size()<5){
@@ -75,8 +75,7 @@ namespace abyss {
     Sg::Sg(std::string id):Enemy(id,"骨甲卫士",75,18){}
     Sg::~Sg(){}
     int Sg::TakeDamage(int damage){
-        int reduced = (damage *70 +50)/100 ;
-        const int actual = std::min(reduced, hp_);
+        const int actual = std::min(static_cast<int>(damage * (1.0 - resist_)), hp_);
         hp_ -= actual;
         return actual;
     }
@@ -94,6 +93,46 @@ namespace abyss {
         const int actual = std::min(static_cast<int>(damage * (1.0 - resist_)), hp_);
         hp_ -= actual;
         return actual;
+    }
+    int Dragon::Power()const{ 
+        int atk;
+        switch (statue_){
+            case 0: atk = 22; break;
+            case 1: atk = 48; break;
+            case 2: atk = 32; break;
+            default:atk=0;  break;
+        }
+        return atk;
+    }
+    void Dragon::OnTurn(BattleContext& ctx){
+        statue_ = index/4;
+        auto heroes= ctx.AliveOf(true);
+        if(index%4==0){
+            auto maxhp_hero = std::max_element(heroes.begin(), heroes.end(),
+            [](const Unit* a, const Unit* b){ return a->Hp() < b->Hp(); });
+            ctx.Petrify((*maxhp_hero)->Id(),index);
+        }
+        Unit* target=nullptr;
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            if((*p)->Id()=="shield") target= *p; 
+        }
+        if(target!=nullptr){
+        int dmg = target->TakeDamage(Power());
+        Attack(Id(), target->Id(), dmg);
+            if (!target->Alive()) {
+                Die(target->Id());}}
+        if(target==nullptr){
+            int dmg = heroes[0]->TakeDamage(Power());
+            Attack(Id(), heroes[0]->Id(), dmg);
+            if (!heroes[0]->Alive()) {
+                Die(heroes[0]->Id());
+            }
+        }
+        
+
+
+        index++;
+        if(index==12) index=0;
     }
 
     Soul::Soul():Enemy("soul","龙灵",90,28){}

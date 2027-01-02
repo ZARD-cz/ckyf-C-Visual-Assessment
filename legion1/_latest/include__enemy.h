@@ -49,9 +49,12 @@ class Dragon:public Enemy{
     Dragon();
     ~Dragon();
     int TakeDamage(int damage) override;
+    void OnTurn(BattleContext& ctx)override;
+    int Power()const override;
     protected:
     float r1=0.5,r2=0,r3=0.1;
     int statue_=0;
+    int index=0;
 };
 
 class Soul:public Enemy{
