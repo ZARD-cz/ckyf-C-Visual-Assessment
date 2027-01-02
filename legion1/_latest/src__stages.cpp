@@ -110,7 +110,6 @@ void Stage3(){
     SetupStage(3,army);
     Battle battle(army);
     int soul=0;
-    int index=0;
     while(!army.AliveOf(true).empty()  && !army.AliveOf(false).empty())
         {
         auto heroes=army.AliveOf(true);
@@ -118,7 +117,7 @@ void Stage3(){
             (*p)->OnTurn(battle);
         }
         auto enemy=army.AliveOf(false);
-        if(enemy[0]->Hp()<=90&&soul==0){
+        if(enemy[0]->Hp()<=90&&soul==0&&!enemy.empty()){
             battle.SpawnEnemyUnit(std::make_shared<Soul>());
             soul=1;
         }

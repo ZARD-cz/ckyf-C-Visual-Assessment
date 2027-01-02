@@ -52,13 +52,20 @@ namespace abyss {
     
     Cleric::Cleric():Hero("cleric","艾琳",130,4,0){} 
     void Cleric::OnTurn(BattleContext& ctx){
-        (void)ctx;
         if(statue_==1&&index<2){
             index++;
             return;
         }else if(statue_==1&&index>=2){
             statue_=0;
             index=0;
+        }
+        
+        auto enemies = ctx.AliveOf(false);
+        if(!enemies.empty()){
+        int dmg=enemies[0]->TakeDamage(atk_);
+        Attack(Id(),enemies[0]->Id(),dmg);
+        if(enemies[0]->Hp()<=0){
+        Die(enemies[0]->Id()); }
         }
         auto allies = ctx.AliveOf(true);
         auto yaosile = std::max_element(allies.begin(), allies.end(),

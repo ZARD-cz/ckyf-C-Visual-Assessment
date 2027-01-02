@@ -110,6 +110,7 @@ namespace abyss {
         }
         statue_ = (index/4)%3;
         auto heroes= ctx.AliveOf(true);
+        if(heroes.empty()) return;
         if(index%4==0&&index!=0){
             auto maxhp_hero = std::max_element(heroes.begin(), heroes.end(),
             [](const Unit* a, const Unit* b){ return a->Hp() < b->Hp(); });
