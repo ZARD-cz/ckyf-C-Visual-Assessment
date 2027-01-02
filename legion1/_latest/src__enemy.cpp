@@ -75,7 +75,7 @@ namespace abyss {
     Sg::Sg(std::string id):Enemy(id,"骨甲卫士",75,18){}
     Sg::~Sg(){}
     int Sg::TakeDamage(int damage){
-        const int actual = std::min(static_cast<int>(damage * (1.0 - resist_)), hp_);
+        const int actual = std::min(static_cast<int>((damage * 70 + 50) / 100), hp_);
         hp_ -= actual;
         return actual;
     }

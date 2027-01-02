@@ -59,19 +59,12 @@ namespace abyss {
             statue_=0;
             index=0;
         }
-        
-        auto enemies = ctx.AliveOf(false);
-        if(!enemies.empty()){
-        int dmg=enemies[0]->TakeDamage(atk_);
-        Attack(Id(),enemies[0]->Id(),dmg);
-        if(enemies[0]->Hp()<=0){
-        Die(enemies[0]->Id()); }
-        }
-        auto allies = ctx.AliveOf(true);
-        auto yaosile = std::max_element(allies.begin(), allies.end(),
+        auto friends = ctx.AliveOf(true);
+        auto yaosile = std::max_element(friends.begin(), friends.end(),
             [](const Unit* a, const Unit* b){ return (a->MaxHp()-a->Hp()) < (b->MaxHp()-b->Hp()); });
-        if (yaosile != allies.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp()) {
+        if (yaosile != friends.end() && (*yaosile)->Hp() < (*yaosile)->MaxHp()) {
             (*yaosile)->Heal(15);
+            return;
         }
     }
 }  // namespace abyss
