@@ -29,7 +29,7 @@ namespace abyss {
         auto enemies = ctx.AliveOf(false);
         Unit* target=nullptr;
         for(auto p=enemies.begin();p!=enemies.end();p++){
-            if((*p)->Id()=="mage") target= *p;
+            if((*p)->Id()=="mage"||(*p)->Id()=="soul") target= *p;
         }
         if(target!=nullptr){
         int dmg = target->TakeDamage(Power());

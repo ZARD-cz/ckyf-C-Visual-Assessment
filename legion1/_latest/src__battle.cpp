@@ -13,5 +13,6 @@ void RunAllStages() {
         Stage2();
         StageMark(3,"深渊巨龙");
         Stage3();
+        std::cout<< "WIN" << "\n";
     }
 }  // namespace abyss

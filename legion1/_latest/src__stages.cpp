@@ -114,10 +114,11 @@ void Stage3(){
         {
         auto heroes=army.AliveOf(true);
         for(auto p=heroes.begin();p!=heroes.end();p++){
+            if(soul==1) (*p)->Heal(12);
             (*p)->OnTurn(battle);
         }
         auto enemy=army.AliveOf(false);
-        if(enemy[0]->Hp()<=90&&soul==0&&!enemy.empty()){
+        if(!enemy.empty()&&enemy[0]->Hp()<=90&&soul==0){
             battle.SpawnEnemyUnit(std::make_shared<Soul>());
             soul=1;
         }
