@@ -105,13 +105,18 @@ namespace abyss {
         return atk;
     }
     void Dragon::OnTurn(BattleContext& ctx){
-        statue_ = index/4;
+        if(hp_<=90&&weak==0){
+            weak=1;
+        }
+        statue_ = (index/4)%3;
         auto heroes= ctx.AliveOf(true);
-        if(index%4==0){
+        if(index%4==0&&index!=0){
             auto maxhp_hero = std::max_element(heroes.begin(), heroes.end(),
             [](const Unit* a, const Unit* b){ return a->Hp() < b->Hp(); });
-            ctx.Petrify((*maxhp_hero)->Id(),index);
+            ctx.Petrify((*maxhp_hero)->Id(),2);
         }
+        index++;
+        if(weak==1) return;
         Unit* target=nullptr;
         for(auto p=heroes.begin();p!=heroes.end();p++){
             if((*p)->Id()=="shield") target= *p; 
@@ -128,11 +133,6 @@ namespace abyss {
                 Die(heroes[0]->Id());
             }
         }
-        
-
-
-        index++;
-        if(index==12) index=0;
     }
 
     Soul::Soul():Enemy("soul","龙灵",90,28){}
@@ -141,5 +141,23 @@ namespace abyss {
         const int actual = std::min(static_cast<int>(damage * (1.0 - resist_)), hp_);
         hp_ -= actual;
         return actual;
+    }
+    void Soul::OnTurn(BattleContext& ctx){
+        auto enemy= ctx.AliveOf(false);
+        Unit* dragon=nullptr;
+        for(auto p=enemy.begin();p!=enemy.end();p++){
+            if((*p)->Id()=="dragon") dragon=*p;
+        }
+        if(index==0&&dragon!=nullptr&&dragon->Hp()<=90){
+            dragon->Heal(360);
+        }
+        auto heroes= ctx.AliveOf(true);
+        if (heroes.empty()) return;
+        for(auto p=heroes.begin();p!=heroes.end();p++){
+            (*p)->TakeDamage(Power());
+            Attack(Id(), (*p)->Id(), Power());
+            if (!(*p)->Alive()) {
+                Die((*p)->Id()); 
+        }}
     }
 }  // namespace abyss

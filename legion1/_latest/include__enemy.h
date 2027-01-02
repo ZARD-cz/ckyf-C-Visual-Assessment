@@ -55,6 +55,7 @@ class Dragon:public Enemy{
     float r1=0.5,r2=0,r3=0.1;
     int statue_=0;
     int index=0;
+    int weak=0;
 };
 
 class Soul:public Enemy{
@@ -62,8 +63,10 @@ class Soul:public Enemy{
     Soul();
     ~Soul();
     int TakeDamage(int damage) override;
+    void OnTurn(BattleContext& ctx)override;
     protected:
     float resist_=0.3;
+    int index=0;
 };
 
 
